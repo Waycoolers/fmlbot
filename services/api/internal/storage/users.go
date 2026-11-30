@@ -163,6 +163,26 @@ func lockPairUsers(ctx context.Context, tx *sqlx.Tx, userID, partnerID int64) ([
 	return rows, err
 }
 
+func lockMutualPair(ctx context.Context, tx *sqlx.Tx, userID, partnerID, version int64) error {
+	rows, err := lockPairUsers(ctx, tx, userID, partnerID)
+	if err != nil {
+		return err
+	}
+	if len(rows) != 2 {
+		return errs.ErrPairChanged
+	}
+	for _, row := range rows {
+		peerID := userID
+		if row.UserID == userID {
+			peerID = partnerID
+		}
+		if row.PartnerID != peerID || row.Version != version {
+			return errs.ErrPairChanged
+		}
+	}
+	return nil
+}
+
 func linkPartners(ctx context.Context, tx *sqlx.Tx, userID, partnerID, requestID int64) error {
 	rows, err := lockPairUsers(ctx, tx, userID, partnerID)
 	if err != nil {
@@ -310,6 +330,13 @@ func unlinkPartners(ctx context.Context, tx *sqlx.Tx, userID, partnerID int64) e
 		DELETE FROM couple_plans
 		WHERE (owner_id = $1 AND partner_id = $2) OR (owner_id = $2 AND partner_id = $1)
 	`, userID, partnerID)
+	if err != nil {
+		return err
+	}
+
+	_, err = tx.ExecContext(ctx, `
+		DELETE FROM couple_pets WHERE first_user_id = $1 AND second_user_id = $2
+	`, min(userID, partnerID), max(userID, partnerID))
 	if err != nil {
 		return err
 	}

@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "dinners": [
+    {
+      "id": "orchard_toast_v2",
+      "bases": [
+        {"id": "rye_toast", "title": "Ржаной тост"},
+        {"id": "oat_toast", "title": "Овсяный тост"}
+      ],
+      "ingredients": [
+        {"id": "apple", "title": "Яблоко"},
+        {"id": "pear", "title": "Груша"},
+        {"id": "plum", "title": "Слива"}
+      ],
+      "methods": [
+        {"id": "skillet", "title": "Подрумянить на сковороде"},
+        {"id": "oven", "title": "Запечь в духовке"}
+      ],
+      "additions": [
+        {"id": "walnut", "title": "Грецкие орехи"},
+        {"id": "oat_crumbs", "title": "Овсяная крошка"}
+      ],
+      "wish": {"id": "crunchy", "text": "Хочется хрустящего!"},
+      "plates": [
+        {"base_id": "rye_toast", "ingredient_ids": ["apple", "pear"], "finish_ids": ["skillet_walnut", "oven_crumbs"]},
+        {"base_id": "oat_toast", "ingredient_ids": ["apple", "plum"], "finish_ids": ["skillet_walnut", "oven_crumbs"]}
+      ],
+      "finishes": [
+        {
+          "id": "skillet_walnut",
+          "method_id": "skillet",
+          "addition_id": "walnut",
+          "title": "Фруктовый тост с орехами",
+          "presentation": "Тёплые фрукты на румяном тосте с орехами сверху.",
+          "reaction": "Лисёнок придвинул тарелку и попробовал тост с самого края.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Лисёнок услышал хруст и попросил оставить ему ореховый уголок."
+        },
+        {
+          "id": "oven_crumbs",
+          "method_id": "oven",
+          "addition_id": "oat_crumbs",
+          "title": "Печёный тост под крошкой",
+          "presentation": "Запечённые фрукты на тосте под золотистой овсяной крошкой.",
+          "reaction": "Лисёнок дождался, пока уляжется пар, и подтянул тарелку поближе.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Лисёнок обрадовался хрустящей крошке и собрал последнюю крошку лапой."
+        }
+      ]
+    }
+  ]
+}

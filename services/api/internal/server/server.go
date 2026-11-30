@@ -44,7 +44,8 @@ func (s *Server) newServer() *http.Server {
 	mux.HandleFunc("POST /users/pair/requests/{id}/decline", s.h.DeclinePartnerRequest)
 	mux.HandleFunc("PATCH /users/unpair", s.h.DeletePartners)
 	mux.HandleFunc("GET /users/by-username/{username}", s.h.GetUserByUsername)
-	mux.HandleFunc("POST /users/fcm-token", s.h.SaveFCMToken)
+	s.h.RegisterFCMRoutes(mux)
+	s.h.RegisterAvatarRoutes(mux)
 
 	mux.HandleFunc("GET /user_config/me", s.h.GetMyUserConfig)
 	mux.HandleFunc("GET /user_config/partner", s.h.GetPartnerUserConfig)
@@ -73,6 +74,7 @@ func (s *Server) newServer() *http.Server {
 	mux.HandleFunc("GET /plans", s.h.ListPlans)
 	mux.HandleFunc("GET /plans/{id}", s.h.GetPlan)
 	mux.HandleFunc("PATCH /plans/{id}", s.h.ChangePlan)
+	s.h.RegisterPetRoutes(mux)
 
 	mux.HandleFunc("POST /auth/verify", s.h.VerifyUser) // Приватный
 	mux.HandleFunc("POST /auth/register", s.h.Register) // Приватный
@@ -88,9 +90,11 @@ func (s *Server) newServer() *http.Server {
 	telegram.HandleFunc("GET /auth/telegram/{kind}/{id}", s.h.ResolveTelegram)
 
 	routes := http.NewServeMux()
-	routes.Handle("/auth/telegram/", middlewares.InternalAuthMiddlewareWithPublicPaths(secret)(telegram))
-	routes.Handle("/", handler)
-	handler = middlewares.LimitBody(1 << 20)(routes)
+	limit := middlewares.LimitBody(1 << 20)
+	routes.Handle("/auth/telegram/", limit(middlewares.InternalAuthMiddlewareWithPublicPaths(secret)(telegram)))
+	routes.Handle("PUT /users/me/avatar", handler) // The upload handler applies its own limit.
+	routes.Handle("/", limit(handler))
+	handler = routes
 	addr := fmt.Sprintf("%s:%s", s.config.Host, s.config.Port)
 	return &http.Server{
 		Addr:              addr,

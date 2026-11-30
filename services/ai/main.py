@@ -3,7 +3,7 @@ from router import router
 
 app = FastAPI(
     title="FML AI Agent Microservice",
-    description="Микросервис генерации рекомендаций на базе YandexGPT",
+    description="Микросервис генерации рекомендаций и сказок на базе GigaChat",
     version="1.0.0",
     docs_url=None,
     redoc_url=None,

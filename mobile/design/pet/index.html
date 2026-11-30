@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Наш питомец · Макеты FML</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="screens.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <div class="review" id="review">
+    <header class="masthead">
+      <span class="app-mark" aria-hidden="true">fml</span>
+      <div>
+        <p class="masthead-label">Макеты FML</p>
+        <h1>Наш питомец</h1>
+      </div>
+    </header>
+    <div class="review-grid">
+      <nav class="section-nav" aria-label="Разделы макетов" id="sections"></nav>
+      <main class="review-main" aria-label="Макет">
+        <div class="review-toolbar">
+          <label class="control"><span>Экран</span><select id="states"></select></label>
+          <fieldset class="control">
+            <legend>Ширина</legend>
+            <div class="segments">
+              <button type="button" data-width="390" aria-pressed="true">390</button>
+              <button type="button" data-width="320" aria-pressed="false">320</button>
+            </div>
+          </fieldset>
+          <fieldset class="control">
+            <legend>Шрифт</legend>
+            <div class="segments">
+              <button type="button" data-scale="100" aria-pressed="true">100%</button>
+              <button type="button" data-scale="150" aria-pressed="false">150%</button>
+              <button type="button" data-scale="200" aria-pressed="false">200%</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="stage" id="stage"><p>Открываем макеты…</p></div>
+      </main>
+      <aside class="review-notes" id="notes" aria-label="Пояснения к макету"></aside>
+    </div>
+  </div>
+  <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+</body>
+</html>

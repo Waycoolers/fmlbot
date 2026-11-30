@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"strconv"
+	"time"
 
 	"firebase.google.com/go/v4"
 	"firebase.google.com/go/v4/messaging"
@@ -85,4 +87,35 @@ func (s *FCMSender) SendImportantDatesNotification(ctx context.Context, update d
 	}
 
 	return nil
+}
+
+func (s *FCMSender) SendPetStoryReady(ctx context.Context, token string, push domain.PetStoryPush) error {
+	ttl := 24 * time.Hour
+	// The client verifies the active account before showing a local notification.
+	msg := &messaging.Message{
+		Token: token,
+		Data: map[string]string{
+			"type":           domain.PetStoryReadyPushType,
+			"event_id":       push.EventID(),
+			"recipient_id":   strconv.FormatInt(push.RecipientID, 10),
+			"pet_id":         strconv.FormatInt(push.PetID, 10),
+			"round_id":       strconv.FormatInt(push.RoundID, 10),
+			"album_entry_id": strconv.FormatInt(push.AlbumEntryID, 10),
+		},
+		Android: &messaging.AndroidConfig{TTL: &ttl},
+		APNS: &messaging.APNSConfig{
+			Headers: map[string]string{
+				"apns-push-type":  "background",
+				"apns-priority":   "5",
+				"apns-expiration": strconv.FormatInt(time.Now().Add(ttl).Unix(), 10),
+			},
+			Payload: &messaging.APNSPayload{Aps: &messaging.Aps{ContentAvailable: true}},
+		},
+		Webpush: &messaging.WebpushConfig{Headers: map[string]string{"TTL": "86400"}},
+	}
+	_, err := s.client.Send(ctx, msg)
+	if messaging.IsUnregistered(err) {
+		return errs.ErrRecipientUnavailable
+	}
+	return err
 }

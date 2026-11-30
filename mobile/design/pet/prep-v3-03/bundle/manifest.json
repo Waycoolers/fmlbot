@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "paths_relative_to": "project_root",
+  "image_format": "webp",
+  "image_size_px": [
+    384,
+    384
+  ],
+  "fallback_image_path": "mobile/assets/pet/dinner_v3/dinner_serving_fallback.webp",
+  "results": [
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "skillet_walnut",
+      "base_id": "rye_toast",
+      "title": "Тост с орехами",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_skillet.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oven_crumbs",
+      "base_id": "rye_toast",
+      "title": "Тост под крошкой",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oven.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "warm_honey",
+      "base_id": "rye_toast",
+      "title": "Тост с мёдом",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_warm_honey.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_skillet_walnut",
+      "base_id": "oat_toast",
+      "title": "Сливовый тост",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oat_skillet_walnut.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_oven_crumbs",
+      "base_id": "oat_toast",
+      "title": "Слива под крошкой",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oat_oven_crumbs.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_warm_honey",
+      "base_id": "oat_toast",
+      "title": "Сливовый тост с мёдом",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oat_warm_honey.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_pear_cinnamon_pie",
+      "base_id": "pastry_dough",
+      "title": "Пирожок с корицей",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_apple_pear_cinnamon_pie.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_pear_crisp_pocket",
+      "base_id": "pastry_dough",
+      "title": "Яблочный кармашек",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_apple_pear_crisp_pocket.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_pie",
+      "base_id": "pastry_dough",
+      "title": "Брусничный пирожок",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_apple_berry_pie.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_pocket",
+      "base_id": "pastry_dough",
+      "title": "Брусничный кармашек",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_apple_berry_pocket.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "berry_shortcrust_tart",
+      "base_id": "shortcrust",
+      "title": "Ягодная корзинка",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_berry_shortcrust_tart.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_shortbread",
+      "base_id": "shortcrust",
+      "title": "Яблочное печенье",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_apple_berry_shortbread.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "pumpkin_potato_roast",
+      "base_id": "potato",
+      "title": "Овощи под сыром",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_pumpkin_potato_roast.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "pumpkin_potato_hash",
+      "base_id": "potato",
+      "title": "Драники с тыквой",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_pumpkin_potato_hash.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "rice_veg_bake",
+      "base_id": "rice",
+      "title": "Рис под сыром",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_rice_veg_bake.webp"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "rice_sesame_pan",
+      "base_id": "rice",
+      "title": "Рис с кунжутом",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_rice_sesame_pan.webp"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "skillet_walnut",
+      "base_id": "rye_toast",
+      "title": "Фруктовый тост с орехами",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_skillet.webp"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "skillet_walnut",
+      "base_id": "oat_toast",
+      "title": "Фруктовый тост с орехами",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oat_skillet_walnut.webp"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "oven_crumbs",
+      "base_id": "rye_toast",
+      "title": "Печёный тост под крошкой",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oven.webp"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "oven_crumbs",
+      "base_id": "oat_toast",
+      "title": "Печёный тост под крошкой",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_oat_oven_crumbs.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "garden_v1",
+      "result_id": "garden_salad",
+      "title": "Овощной салат",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_garden_salad.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "garden_v1",
+      "result_id": "fruit_salad",
+      "title": "Фруктовый салат",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_fruit_salad.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "breakfast_v1",
+      "result_id": "berry_porridge",
+      "title": "Каша с ягодами",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_berry_porridge.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "breakfast_v1",
+      "result_id": "banana_toast",
+      "title": "Банановый тост",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_banana_toast.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "warm_bowls_v1",
+      "result_id": "rice_bowl",
+      "title": "Рис с горошком",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_rice_bowl.webp"
+    },
+    {
+      "catalog_version": 1,
+      "variant_id": "warm_bowls_v1",
+      "result_id": "pumpkin_soup",
+      "title": "Тыквенный суп",
+      "image_path": "mobile/assets/pet/dinner_v3/dinner_legacy_pumpkin_soup.webp"
+    }
+  ]
+}

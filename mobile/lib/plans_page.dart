@@ -181,20 +181,11 @@ class _PlanMakerState extends State<_PlanMaker> {
   }
 
   Future<void> _choose(PlanCard card) async {
-    final random = Random.secure();
-    final draftId = List.generate(
-      8,
-      (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
-    ).join();
-    final sent = await openEditor(
+    final sent = await proposePlanCard(
       context,
-      _PlanTimeEditor(
-        title: 'Предложить план',
-        subtitle: card.title,
-        action: 'Отправить предложение',
-        save: (start) =>
-            widget.service.proposePlan(widget.profile, card, start, draftId),
-      ),
+      widget.service,
+      widget.profile,
+      card,
     );
     if (sent && mounted) Navigator.pop(context, true);
   }
@@ -280,6 +271,31 @@ class _PlanMakerState extends State<_PlanMaker> {
       ),
     );
   }
+}
+
+Future<bool> proposePlanCard(
+  BuildContext context,
+  FmlService service,
+  Profile profile,
+  PlanCard card, {
+  String? draftId,
+}) {
+  final random = Random.secure();
+  final id =
+      draftId ??
+      List.generate(
+        8,
+        (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+      ).join();
+  return openEditor(
+    context,
+    _PlanTimeEditor(
+      title: 'Предложить план',
+      subtitle: card.title,
+      action: 'Отправить предложение',
+      save: (start) => service.proposePlan(profile, card, start, id),
+    ),
+  );
 }
 
 class _PlanDetails extends StatefulWidget {

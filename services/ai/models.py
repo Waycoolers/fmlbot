@@ -46,3 +46,25 @@ class PlanOptionsRequest(BaseModel):
 
 class PlanOptions(BaseModel):
     cards: Annotated[list[PlanCard], Field(min_length=2, max_length=2)]
+
+
+class PetStoryDetail(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
+    answer: PlanStep
+
+
+class PetStoryRequest(BaseModel):
+    pairs: Annotated[list[PetStoryDetail], Field(min_length=6, max_length=6)]
+
+
+StoryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=3600)]
+
+
+class PetStory(BaseModel):
+    title: Criterion
+    text: StoryText
+
+
+class PetStoryExpansion(BaseModel):
+    after_paragraph: Annotated[int, Field(strict=True, ge=0)]
+    text: StoryText

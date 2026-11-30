@@ -1,0 +1,189 @@
+{
+  "asset_root": "assets/pet/visual_v1/",
+  "scene": {
+    "background": "home_room.webp",
+    "background_size_px": [1106, 800],
+    "ratio": 1.3825,
+    "corner_radius_dp": 26,
+    "sprite_side_over_scene_height": 0.96,
+    "floor_anchor": [0.48, 0.857],
+    "bed_anchor": [0.72, 0.904],
+    "ball_anchor": [0.225, 0.887],
+    "shelf_anchors": [[0.713, 0.436], [0.813, 0.436], [0.921, 0.436]],
+    "bed_width_over_scene_width": 0.41,
+    "ball_width_over_scene_width": 0.145,
+    "shelf_sprite_width_over_scene_width": 0.12,
+    "shelf_touch_area": {"width_over_scene_width": 0.097, "height_over_scene_height": 0.23, "min_height_dp": 48, "bottom_anchor_y": 0.44},
+    "actions": {
+      "hit_size_min_dp": 48,
+      "icon_circle_dp": 27,
+      "ball": {"icon_center": [0.16, 0.74], "hit_center": [0.214, 0.804], "hit_size": [0.18, 0.24]},
+      "bed": {"icon_center": [0.84, 0.73], "hit_center": [0.855, 0.80], "hit_size": [0.175, 0.27]},
+      "star_lamp": {"icon_center": [0.88, 0.24], "hit_center": [0.903, 0.324], "hit_size": [0.17, 0.29]}
+    },
+    "light": {
+      "day": {"background_brightness": 1, "background_saturation": 1},
+      "evening": {"background_brightness": 0.67, "background_saturation": 0.78},
+      "sleep": {"background_brightness": 0.52, "background_saturation": 0.73},
+      "multiply_gradient": ["#90332B69", "#35453772", "#00492448"],
+      "multiply_gradient_stops": [0, 0.68, 1],
+      "lamp_glow_center": [0.90, 0.39],
+      "lamp_glow": ["#B8FFD991", "#4AF9B574", "#00F9B574"],
+      "lamp_glow_stops": [0, 0.22, 0.57]
+    }
+  },
+  "props": {
+    "size_px": [384, 384],
+    "support_px": [192, 345],
+    "flutter_alignment": [0, 0.796875]
+  },
+  "outdoors": {
+    "walk_assets": {"pond": "walk_pond.webp", "garden": "walk_garden.webp"},
+    "illustration_ratio": 1.6,
+    "lighthouse_asset": "lighthouse_bay.webp",
+    "lighthouse_crops": {
+      "shore_road": [-1, 0],
+      "pier_meeting": [0, 0],
+      "window_light": [1, 0]
+    }
+  },
+  "growth_map": {
+    "walk_asset": "walk_map.webp",
+    "route_base_asset": "map_fragment.webp",
+    "size_px": [384, 384],
+    "lighthouse_route_path": "M166 228C175 211 185 214 200 209S217 190 199 187 162 175 164 155Q165 143 183 133",
+    "route_stroke_hex": "#8E4547",
+    "route_stroke_px": 5.5,
+    "lighthouse_pin_px": [183, 129],
+    "walk_map_appear_ms": [300, 760],
+    "route_draw_ms": [300, 1020],
+    "lighthouse_pin_ms": [850, 1090]
+  },
+  "sprite": {
+    "size_px": [768, 768],
+    "support_px": [384, 684],
+    "flutter_alignment": [0, 0.78125],
+    "egg": {
+      "file": "egg_nest.webp",
+      "alpha_bounds_px": [217, 309, 333, 374],
+      "crack_px": [[273, 445], [307, 453], [326, 436], [350, 457], [373, 440], [395, 458], [419, 445], [441, 460], [464, 443], [493, 447]]
+    },
+    "baby": {
+      "file": "fox_baby.webp",
+      "alpha_bounds_px": [234, 304, 361, 379],
+      "stroke_outline_px": [
+        [279,304], [302,308], [349,341], [386,318], [430,317], [464,340], [472,356], [471,386],
+        [531,389], [555,403], [544,463], [526,490], [496,511], [501,530], [495,539], [535,531],
+        [559,538], [583,561], [595,617], [570,666], [538,678], [473,671], [450,680], [374,683],
+        [292,679], [273,667], [266,642], [290,620], [293,573], [309,551], [251,512], [234,469],
+        [259,446], [244,409], [244,371], [259,323]
+      ],
+      "eyes_px": [
+        {"center": [317, 460], "radius": [44, 39], "angle_deg": -13},
+        {"center": [417, 485], "radius": [48, 41], "angle_deg": 13}
+      ],
+      "chest_px": [352, 592],
+      "pat_px": [366, 353],
+      "ball_carry_px": [354, 533],
+      "tail_px": [534, 609]
+    },
+    "grown": {
+      "file": "fox_grown.webp",
+      "alpha_bounds_px": [184, 172, 489, 510],
+      "stroke_outline_px": [
+        [234,172], [283,191], [313,219], [351,199], [381,205], [381,196], [396,199], [430,224],
+        [439,265], [475,257], [539,264], [544,303], [523,356], [493,394], [465,409], [469,435],
+        [434,467], [457,471], [448,491], [452,510], [481,512], [503,494], [509,469], [519,470],
+        [505,449], [480,451], [485,427], [509,395], [537,383], [583,382], [622,402], [661,454],
+        [673,502], [662,575], [627,626], [572,650], [512,638], [504,670], [489,679], [437,674],
+        [434,658], [449,637], [418,619], [397,663], [383,672], [326,669], [302,682], [250,674],
+        [250,653], [276,637], [294,588], [258,583], [233,563], [202,563], [189,545], [204,506],
+        [239,492], [245,471], [268,454], [212,418], [185,377], [184,359], [210,339], [194,301],
+        [194,244], [208,198]
+      ],
+      "eyes_px": [
+        {"center": [275, 358], "radius": [47, 42], "angle_deg": -13},
+        {"center": [377, 389], "radius": [52, 44], "angle_deg": 16}
+      ],
+      "chest_px": [329, 536],
+      "pat_px": [326, 225],
+      "ball_carry_px": [302, 444],
+      "tail_px": [590, 523]
+    },
+    "adult": {
+      "file": "fox_adult.webp",
+      "alpha_bounds_px": [158, 70, 563, 613],
+      "stroke_outline_px": [
+        [201,69], [250,91], [288,123], [335,93], [334,85], [369,79], [399,86], [421,109],
+        [428,106], [445,154], [522,138], [550,148], [552,184], [538,234], [505,290], [468,317],
+        [475,339], [468,355], [428,380], [371,391], [388,403], [458,385], [462,395], [452,412],
+        [458,430], [507,442], [522,428], [525,408], [533,416], [537,409], [515,383], [483,386],
+        [485,363], [506,328], [542,309], [582,303], [641,321], [682,358], [711,403], [722,460],
+        [710,540], [684,588], [653,617], [600,634], [554,626], [550,675], [491,677], [482,668],
+        [483,651], [494,639], [486,604], [475,588], [448,575], [416,660], [401,669], [355,668],
+        [344,658], [345,645], [374,625], [384,598], [383,584], [363,570], [330,676], [274,682],
+        [258,674], [255,660], [284,619], [294,557], [289,545], [230,672], [181,676], [162,668],
+        [164,644], [194,622], [210,566], [216,497], [207,433], [216,399], [250,371], [184,326],
+        [160,289], [163,264], [184,253], [163,212], [160,151], [176,92]
+      ],
+      "eyes_px": [
+        {"center": [256, 271], "radius": [53, 48], "angle_deg": -13},
+        {"center": [371, 301], "radius": [56, 49], "angle_deg": 16}
+      ],
+      "chest_px": [306, 476],
+      "pat_px": [306, 141],
+      "ball_carry_px": [299, 354],
+      "tail_px": [612, 450]
+    },
+    "sleeping": {
+      "file": "fox_sleep_bed.webp",
+      "alpha_bounds_px": [71, 227, 625, 456],
+      "includes_bed": true,
+      "sprite_side_over_scene_width": 0.48,
+      "scene_anchor": [0.72, 0.904],
+      "stroke_outline_px": [
+        [72,355], [93,328], [142,307], [186,312], [213,282], [246,267], [286,267], [321,282],
+        [349,249], [389,224], [416,226], [439,250], [451,282], [451,341], [483,334], [520,329],
+        [562,336], [595,355], [624,392], [636,430], [637,477], [623,512], [604,544], [574,567],
+        [536,584], [482,596], [433,599], [390,591], [349,578], [314,546], [279,548], [236,543],
+        [209,526], [180,516], [165,492], [175,457], [146,446], [116,430], [89,409], [72,379]
+      ]
+    }
+  },
+  "motion": {
+    "breath": {"period_ms": 3600, "peak_scale_x": 1.008, "peak_scale_y": 1.018},
+    "blink": {"pause_ms": [3200, 5400], "close_ms": 72, "hold_ms": 34, "open_ms": 112, "closed_scale_y": 0.09},
+    "stroke": {"gesture_min_dp": 12, "squint_ms": [72, 230, 180], "tilt_deg": -2, "peak_offset_dp_at_240dp": [0, -3], "heart_ms": 520, "preview_confirmation_ms": 320},
+    "hatch": {"duration_ms": 1100, "shake_deg": 4, "crack_ms": 500, "crossfade_ms": [580, 790], "settle_ms": [790, 1100]},
+    "growth": {"duration_ms": 540, "crossfade_ms": [90, 400]},
+    "ball_fetch": {
+      "duration_ms": 1760,
+      "roll_ms": [0, 440],
+      "chase_ms": [352, 915],
+      "lift_ms": [915, 1074],
+      "carry_ms": [1074, 1566],
+      "place_on_floor_ms": [1566, 1760],
+      "roll_to_x": 0.121,
+      "chase_to_x": 0.252,
+      "carry_left_of_mouth_over_scene_width": 0.036,
+      "carry_ball_scale": 0.82
+    }
+  },
+  "dinner_result_assets": {
+    "skillet_walnut": "dinner_skillet.webp",
+    "oven_crumbs": "dinner_oven.webp"
+  },
+  "avatars": {
+    "asset_root": "assets/avatars/fml_v1/",
+    "size_px": [512, 512],
+    "example_sizes_dp": [24, 28, 32, 64, 80],
+    "presets": {
+      "fox": "fox.webp",
+      "owl": "owl.webp",
+      "cat": "cat.webp",
+      "bear": "bear.webp",
+      "rabbit": "rabbit.webp",
+      "raccoon": "raccoon.webp"
+    }
+  }
+}

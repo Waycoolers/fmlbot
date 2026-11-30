@@ -12,6 +12,7 @@ type UseCase struct {
 	scheduler      domain.SchedulerRepo
 	fcm            domain.FCMRepo
 	plans          domain.PlansRepo
+	pets           domain.PetsRepo
 	ai             domain.AIClient
 	auth           domain.AuthClient
 }
@@ -25,6 +26,7 @@ func New(repos *domain.Repos, ai domain.AIClient, auth domain.AuthClient) *UseCa
 		scheduler:      repos.Scheduler,
 		fcm:            repos.FCM,
 		plans:          repos.Plans,
+		pets:           repos.Pets,
 		ai:             ai,
 		auth:           auth,
 	}

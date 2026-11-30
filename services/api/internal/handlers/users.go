@@ -120,9 +120,8 @@ func (h *Handler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) GetMe(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	id, ok := ctx.Value(middlewares.UserIDKey).(int64)
+	id, ok := authenticatedViewer(w, r)
 	if !ok {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -203,9 +202,8 @@ func (h *Handler) ResetPassword(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) GetPartner(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
-	id, ok := ctx.Value(middlewares.UserIDKey).(int64)
+	id, ok := authenticatedViewer(w, r)
 	if !ok {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -422,37 +420,4 @@ func (h *Handler) GetUserByUsername(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	sendJson(w, http.StatusOK, user)
-}
-
-func (h *Handler) SaveFCMToken(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	userID, ok := ctx.Value(middlewares.UserIDKey).(int64)
-	if !ok {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
-		return
-	}
-	var req struct {
-		SCMToken string `json:"fcm_token"`
-	}
-	err := json.NewDecoder(r.Body).Decode(&req)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-	if req.SCMToken == "" {
-		http.Error(w, "fcm_token is required", http.StatusBadRequest)
-		return
-	}
-
-	err = h.uc.ProcessFCMToken(ctx, userID, req.SCMToken)
-	if err != nil {
-		if errors.Is(err, errs.ErrUserNotFound) {
-			http.Error(w, err.Error(), http.StatusNotFound)
-			return
-		}
-		slog.Error("Unexpected error", "error", err)
-		http.Error(w, "internal error", http.StatusInternalServerError)
-		return
-	}
-	w.WriteHeader(http.StatusOK)
 }

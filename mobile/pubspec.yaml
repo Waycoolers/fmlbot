@@ -1,5 +1,5 @@
 name: fml_mobile
-description: "Вместе — мобильное приложение FMLBot."
+description: "FML — приложение для пары и клиент FMLBot."
 publish_to: 'none'
 version: 0.1.1+2
 
@@ -7,12 +7,17 @@ environment:
   sdk: ^3.11.5
 
 dependencies:
+  firebase_core: ^4.9.0
+  firebase_messaging: ^16.2.2
+  file_selector: ^1.1.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  flutter_local_notifications: ^18.0.1
   flutter_secure_storage: ^10.2.0
   http: ^1.6.0
+  image: 4.8.0
 
 dev_dependencies:
   flutter_test:
@@ -21,3 +26,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/avatars/fml_v1/
+    - assets/pet/egg.png
+    - assets/pet/visual_v1/
+    - assets/pet/dinner_v3/
+    - assets/pet/demo_catalog.json
+    - assets/pet-reference/img_1.png
+    - assets/pet-reference/img_3.png
+    - assets/pet-reference/img_5.png

@@ -1,13 +1,22 @@
 package storage
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 
 	"github.com/Waycoolers/fmlbot/pkg/errs"
+	"github.com/Waycoolers/fmlbot/pkg/middlewares"
 	"github.com/Waycoolers/fmlbot/pkg/plans"
+	"github.com/Waycoolers/fmlbot/services/api/internal/domain"
+	"github.com/Waycoolers/fmlbot/services/api/internal/handlers"
+	"github.com/Waycoolers/fmlbot/services/api/internal/usecases"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -134,4 +143,78 @@ func testPlanLifecycle(t *testing.T, db *sqlx.DB, pairVersion int64) int64 {
 		t.Fatalf("plan was not cancelled: %+v", cancelled)
 	}
 	return created.ID
+}
+
+func testPlanWithUnlinkedPartner(t *testing.T, db *sqlx.DB, pairVersion int64) {
+	t.Helper()
+	const authorID, partnerID = 1, 3
+	store := &plansRepo{db: db}
+	handler := handlers.New(usecases.New(&domain.Repos{Plans: store}, nil, nil), nil)
+	mux := http.NewServeMux()
+	mux.HandleFunc("POST /plans", handler.CreatePlan)
+	mux.HandleFunc("GET /plans", handler.ListPlans)
+	mux.HandleFunc("PATCH /plans/{id}", handler.ChangePlan)
+	call := func(userID int64, method, path string, payload any, status int, result any) {
+		t.Helper()
+		body, err := json.Marshal(payload)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request := httptest.NewRequest(method, path, bytes.NewReader(body))
+		request = request.WithContext(context.WithValue(request.Context(), middlewares.UserIDKey, userID))
+		response := httptest.NewRecorder()
+		mux.ServeHTTP(response, request)
+		if response.Code != status {
+			t.Fatalf("%s %s returned %d, want %d: %s", method, path, response.Code, status, response.Body)
+		}
+		if err := json.Unmarshal(response.Body.Bytes(), result); err != nil {
+			t.Fatalf("invalid response for %s %s: %v", method, path, err)
+		}
+	}
+
+	proposal := plans.Proposal{
+		Pair:     plans.Pair{PartnerID: partnerID, Version: pairVersion},
+		DraftID:  "9a01020304050608",
+		StartsAt: time.Now().UTC().Add(2 * time.Hour),
+		Card: plans.Card{
+			Title: "Домашняя дегустация", DurationMinutes: 45, EstimatedCost: "до 500 ₽",
+			Preparation: "Подготовьте угощения", Steps: []string{"Попробуйте вслепую", "Сравните впечатления"},
+			Backup: "Попробуйте три сорта чая",
+		},
+	}
+	var created plans.View
+	call(authorID, http.MethodPost, "/plans", proposal, http.StatusCreated, &created)
+	if created.ID == 0 || created.Status != plans.Pending || created.Card.Title != proposal.Card.Title {
+		t.Fatalf("unexpected saved plan: %+v", created)
+	}
+
+	ctx := context.Background()
+	probe := time.Now().Add(time.Second)
+	jobs, err := store.DuePlanNotices(ctx, probe)
+	if err != nil || len(jobs) != 1 || jobs[0].PlanID != created.ID {
+		t.Fatalf("expected a notice for the saved plan, got %v (%v)", jobs, err)
+	}
+	if err := store.DeliverPlanNotice(ctx, jobs[0], probe, func(context.Context, plans.Notice) error {
+		t.Fatal("Telegram delivery attempted for an unlinked partner")
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if jobs, err := store.DuePlanNotices(ctx, probe); err != nil || len(jobs) != 0 {
+		t.Fatalf("notice remained queued for the unlinked partner: %v (%v)", jobs, err)
+	}
+
+	for _, userID := range []int64{authorID, partnerID} {
+		var listed []plans.Plan
+		call(userID, http.MethodGet, "/plans", nil, http.StatusOK, &listed)
+		if len(listed) != 1 || listed[0].ID != created.ID || listed[0].PartnerID != partnerID {
+			t.Fatalf("saved plan is missing for user %d: %+v", userID, listed)
+		}
+	}
+	var confirmed plans.View
+	call(partnerID, http.MethodPatch, fmt.Sprintf("/plans/%d", created.ID),
+		plans.Change{Action: plans.Accept, Revision: created.Revision}, http.StatusOK, &confirmed)
+	if confirmed.ID != created.ID || confirmed.Status != plans.Confirmed {
+		t.Fatalf("the unlinked partner did not confirm the plan: %+v", confirmed)
+	}
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -7,12 +8,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'api.dart';
 import 'compliments_page.dart';
+import 'couple_page.dart';
 import 'dates_page.dart';
 import 'demo_service.dart';
+import 'firebase_story_push.dart';
 import 'fml_service.dart';
-import 'home_page.dart';
+import 'pet_game_page.dart';
+import 'pet_models.dart';
+import 'pet_page.dart';
 import 'plans_page.dart';
 import 'profile_page.dart';
+import 'story_push.dart';
 import 'ui.dart';
 
 void main() {
@@ -27,24 +33,56 @@ class TogetherApp extends StatefulWidget {
   State<TogetherApp> createState() => _TogetherAppState();
 }
 
-class _TogetherAppState extends State<TogetherApp> {
+class _TogetherAppState extends State<TogetherApp> with WidgetsBindingObserver {
   static const _backendKey = 'fml.backend';
   static const _storage = FlutterSecureStorage();
   final _navigator = GlobalKey<NavigatorState>();
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+  late final _storyPush = StoryPushController(
+    openStory: _openPushStory,
+    unavailable: _unavailablePushStory,
+  );
+  AndroidStoryPush? _pushDevice;
   Backend? _backend;
   FmlApi? _api;
   FmlService? _service;
   String? _restoreError;
   bool _loading = true;
+  int _shellRevision = 0;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_initializePush());
     _restore();
+  }
+
+  Future<void> _initializePush() async {
+    final device = await AndroidStoryPush.initialize(_storyPush);
+    if (!mounted) {
+      await device?.dispose();
+      return;
+    }
+    _pushDevice = device;
+    _storyPush.device = device;
+    await _storyPush.refresh();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_storyPush.refresh());
+      unawaited(_storyPush.openPending());
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (_pushDevice case final AndroidStoryPush device) {
+      unawaited(device.dispose());
+    }
     _api?.close();
     super.dispose();
   }
@@ -54,7 +92,10 @@ class _TogetherAppState extends State<TogetherApp> {
     api = FmlApi(
       backend,
       onSessionExpired: () {
-        if (mounted && identical(_service, api)) _leave();
+        if (mounted && identical(_api, api)) {
+          unawaited(_storyPush.detach(api));
+          if (identical(_service, api)) _leave();
+        }
       },
     );
     return api;
@@ -79,7 +120,10 @@ class _TogetherAppState extends State<TogetherApp> {
       _api = api;
       _backend = backend;
       final signedIn = await api.restore();
-      if (signedIn && mounted) _service = api;
+      if (signedIn && mounted) {
+        _service = api;
+        _attachPushAfterBuild(api);
+      }
     } catch (error) {
       if (mounted) _restoreError = errorMessage(error);
     } finally {
@@ -104,6 +148,11 @@ class _TogetherAppState extends State<TogetherApp> {
               'auth': backend.auth.toString(),
             }),
           );
+          if (!mounted) return;
+          if (_api case final FmlApi previous
+              when previous.backend.sessionKey != backend.sessionKey) {
+            await _storyPush.detach(previous);
+          }
           if (!mounted) return;
           _api?.close();
           setState(() {
@@ -157,13 +206,58 @@ class _TogetherAppState extends State<TogetherApp> {
     if (!mounted || api == null) return;
     await api.authenticate(username, password, register: register);
     TextInput.finishAutofillContext();
-    if (mounted) setState(() => _service = api);
+    if (mounted) {
+      setState(() => _service = api);
+      _attachPushAfterBuild(api);
+    }
   }
 
   Future<void> _signOut() async {
     final service = _service;
-    if (service is FmlApi) await service.signOut();
-    if (mounted) _leave();
+    if (service is FmlApi) await _storyPush.detach(service, signOut: true);
+    if (mounted && identical(_service, service)) _leave();
+  }
+
+  void _attachPushAfterBuild(FmlApi api) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && identical(_service, api)) {
+        unawaited(_storyPush.attach(api));
+      }
+    });
+  }
+
+  bool _openPushStory(FmlApi api, PetState state, PetRound round) {
+    final nav = _navigator.currentState;
+    if (!mounted || nav == null || !identical(_service, api)) return false;
+    unawaited(
+      nav.push<void>(
+        MaterialPageRoute(
+          builder: (_) => PetGamePage(
+            service: api,
+            state: state,
+            game: PetGame.story,
+            roundId: round.id,
+            initialRound: round,
+            changed: (updated) {
+              if (state.pair?.matches(updated.pair) != true ||
+                  state.pet?.id != updated.pet?.id) {
+                _unavailablePushStory(api);
+              }
+            },
+          ),
+        ),
+      ),
+    );
+    return true;
+  }
+
+  void _unavailablePushStory(FmlApi api) {
+    if (!mounted || !identical(_service, api)) return;
+    _navigator.currentState?.popUntil((route) => route.isFirst);
+    setState(() => _shellRevision++);
+    _messenger.currentState?.showSnackBar(
+      const SnackBar(content: Text('Сказка больше недоступна.')),
+    );
   }
 
   void _leave() {
@@ -175,10 +269,11 @@ class _TogetherAppState extends State<TogetherApp> {
   Widget build(BuildContext context) {
     final service = _service;
     return MaterialApp(
-      title: 'Вместе',
+      title: 'FML',
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
       navigatorKey: _navigator,
+      scaffoldMessengerKey: _messenger,
       locale: const Locale('ru'),
       supportedLocales: const [Locale('ru')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -197,6 +292,7 @@ class _TogetherAppState extends State<TogetherApp> {
               openDemo: () => setState(() => _service = DemoService()),
             )
           : _AppShell(
+              key: ValueKey(_shellRevision),
               service: service,
               demo: service is DemoService,
               signOut: _signOut,
@@ -295,7 +391,7 @@ class _SignInPageState extends State<_SignInPage> {
                 child: AppMark(size: 62),
               ),
               const SizedBox(height: 17),
-              Text('Вместе', style: titleStyle(49)),
+              Text('FML', style: titleStyle(49)),
               const SizedBox(height: 8),
               const Text(
                 'Важные даты, тёплые слова и планы на двоих.',
@@ -321,7 +417,7 @@ class _SignInPageState extends State<_SignInPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          _register ? 'Создать аккаунт' : 'Войти в FMLBot',
+                          _register ? 'Создать аккаунт' : 'Войти в FML',
                           style: titleStyle(25),
                         ),
                         const SizedBox(height: 14),
@@ -433,6 +529,7 @@ class _SignInPageState extends State<_SignInPage> {
 
 class _AppShell extends StatefulWidget {
   const _AppShell({
+    super.key,
     required this.service,
     required this.demo,
     required this.signOut,
@@ -446,70 +543,85 @@ class _AppShell extends StatefulWidget {
   State<_AppShell> createState() => _AppShellState();
 }
 
-enum _Tab { home, dates, compliments, plans, profile }
+enum _Tab { home, couple }
 
 class _AppShellState extends State<_AppShell> {
   _Tab _tab = _Tab.home;
+  int _coupleRevision = 0;
 
   void _open(_Tab tab) => setState(() => _tab = tab);
+
+  Future<void> _openSection(String title, Widget content) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(title)),
+          body: SafeArea(
+            top: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: content,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (mounted) setState(() => _coupleRevision++);
+  }
+
+  Future<void> _openProfile() => _openSection(
+    'Профиль пары',
+    ProfilePage(
+      service: widget.service,
+      demo: widget.demo,
+      signOut: widget.signOut,
+    ),
+  );
+
+  void _switchToProfile() {
+    Navigator.of(context).pop();
+    _openProfile();
+  }
 
   @override
   Widget build(BuildContext context) {
     final service = widget.service;
-    final screen = switch (_tab) {
-      _Tab.home => HomePage(
-        service: service,
-        openDates: () => _open(_Tab.dates),
-        openCompliments: () => _open(_Tab.compliments),
-        openPlans: () => _open(_Tab.plans),
-        openProfile: () => _open(_Tab.profile),
-      ),
-      _Tab.dates => DatesPage(service: service),
-      _Tab.compliments => ComplimentsPage(
-        service: service,
-        openProfile: () => _open(_Tab.profile),
-      ),
-      _Tab.plans => PlansPage(
-        service: service,
-        openProfile: () => _open(_Tab.profile),
-      ),
-      _Tab.profile => ProfilePage(
-        service: service,
-        demo: widget.demo,
-        signOut: widget.signOut,
-      ),
-    };
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-                  child: Row(
-                    children: [
-                      const AppMark(),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          'Вместе',
-                          style: titleStyle(26),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (widget.demo) const StatusLabel('Деморежим'),
-                    ],
-                  ),
-                ),
-                Expanded(child: screen),
-              ],
-            ),
+      body: IndexedStack(
+        index: _tab.index,
+        children: [
+          PetPage(
+            service: service,
+            active: _tab == _Tab.home,
+            openPairing: _openProfile,
+            demoPartnerMove: service is DemoService
+                ? service.demoPartnerPetMove
+                : null,
           ),
-        ),
+          if (_tab == _Tab.couple)
+            CouplePage(
+              key: ValueKey(_coupleRevision),
+              service: service,
+              openProfile: _openProfile,
+              openDates: () =>
+                  _openSection('Даты', DatesPage(service: service)),
+              openCompliments: () => _openSection(
+                'Комплименты',
+                ComplimentsPage(
+                  service: service,
+                  openProfile: _switchToProfile,
+                ),
+              ),
+              openPlans: () => _openSection(
+                'Время вместе',
+                PlansPage(service: service, openProfile: _switchToProfile),
+              ),
+            )
+          else
+            const SizedBox.shrink(),
+        ],
       ),
       bottomNavigationBar: ColoredBox(
         color: Palette.white,
@@ -524,27 +636,12 @@ class _AppShellState extends State<_AppShell> {
                 NavigationDestination(
                   icon: Icon(Icons.home_outlined),
                   selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Главная',
+                  label: 'Домик',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.calendar_month_outlined),
-                  selectedIcon: Icon(Icons.calendar_month_rounded),
-                  label: 'Даты',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.favorite_border_rounded),
-                  selectedIcon: Icon(Icons.favorite_rounded),
-                  label: 'Слова',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.auto_awesome_outlined),
-                  selectedIcon: Icon(Icons.auto_awesome_rounded),
-                  label: 'Планы',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.person_outline_rounded),
-                  selectedIcon: Icon(Icons.person_rounded),
-                  label: 'Профиль',
+                  icon: Icon(Icons.people_outline_rounded),
+                  selectedIcon: Icon(Icons.people_rounded),
+                  label: 'Для пары',
                 ),
               ],
             ),

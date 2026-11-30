@@ -20,6 +20,10 @@ type UsersRepo interface {
 	IsUserExists(ctx context.Context, userID int64) (bool, error)
 	IsUserExistsByUsername(ctx context.Context, username string) (bool, error)
 	GetUsername(ctx context.Context, userID int64) (string, error)
+	GetUserProfile(ctx context.Context, userID int64) (*UserResponse, error)
+	GetPartnerProfile(ctx context.Context, userID int64) (*UserResponse, error)
+	UpdateAvatar(ctx context.Context, userID int64, update AvatarUpdate) (*UserResponse, error)
+	GetAvatarImage(ctx context.Context, viewerID, ownerID int64, version string) ([]byte, error)
 	GetPartnerID(ctx context.Context, userID int64) (int64, error)
 	GetPair(ctx context.Context, userID int64) (partnerID, version int64, err error)
 	CreatePartnerRequest(ctx context.Context, userID int64, partnerID int64) (int64, error)
@@ -63,6 +67,7 @@ type ImportantDatesRepo interface {
 type FCMRepo interface {
 	SetFCMToken(ctx context.Context, userID int64, token string) error
 	GetFCMToken(ctx context.Context, userID int64) (string, error)
+	DeleteFCMToken(ctx context.Context, userID int64, token string) error
 }
 
 type SchedulerRepo interface {
@@ -105,4 +110,5 @@ type AIClient interface {
 	GetDateIdea(ctx context.Context, title string, days int, context string) (text string, err error)
 	GetLeisureIdea(ctx context.Context, location, activity, budget, extra string) (string, error)
 	GetPlanOptions(ctx context.Context, prompt plans.Prompt) (plans.Options, error)
+	GeneratePetStory(ctx context.Context, prompt PetStoryPrompt) (PetStoryText, error)
 }

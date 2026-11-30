@@ -1,0 +1,226 @@
+{
+  "version": 3,
+  "dinners": [
+    {
+      "id": "orchard_toast_v3",
+      "bases": [
+        {"id": "rye_toast", "title": "Ржаной тост"},
+        {"id": "oat_toast", "title": "Овсяный тост"}
+      ],
+      "ingredients": [
+        {"id": "apple", "title": "Яблоко"},
+        {"id": "pear", "title": "Груша"},
+        {"id": "plum", "title": "Слива"}
+      ],
+      "methods": [
+        {"id": "skillet", "title": "Подрумянить"},
+        {"id": "oven", "title": "Запечь"},
+        {"id": "warm", "title": "Прогреть"}
+      ],
+      "additions": [
+        {"id": "walnut", "title": "Грецкие орехи"},
+        {"id": "oat_crumbs", "title": "Овсяная крошка"},
+        {"id": "honey", "title": "Мёд"}
+      ],
+      "wish": {"id": "crunchy", "text": "Хочется хрустящего!"},
+      "plates": [
+        {"base_id": "rye_toast", "ingredient_ids": ["apple", "pear"], "finish_ids": ["skillet_walnut", "oven_crumbs", "warm_honey"]},
+        {"base_id": "oat_toast", "ingredient_ids": ["apple", "plum"], "finish_ids": ["oat_skillet_walnut", "oat_oven_crumbs", "oat_warm_honey"]}
+      ],
+      "finishes": [
+        {
+          "id": "skillet_walnut",
+          "method_id": "skillet",
+          "addition_id": "walnut",
+          "title": "Тост с орехами",
+          "presentation": "На румяном ржаном тосте лежат тёплые дольки яблока и груши с грецкими орехами.",
+          "reaction": "Лисёнок придвинул тост и первым делом попробовал грушу.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Лисёнок откусил ореховый уголок. От хруста у него дёрнулись оба уха."
+        },
+        {
+          "id": "oven_crumbs",
+          "method_id": "oven",
+          "addition_id": "oat_crumbs",
+          "title": "Тост под крошкой",
+          "presentation": "На ржаном тосте запекли яблоко и грушу под золотистой овсяной корочкой.",
+          "reaction": "Лисёнок подул на тост и аккуратно подцепил тёплую дольку яблока.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Корочка щёлкнула под зубами. Лисёнок собрал с тарелки всю хрустящую крошку."
+        },
+        {
+          "id": "warm_honey",
+          "method_id": "warm",
+          "addition_id": "honey",
+          "title": "Тост с мёдом",
+          "presentation": "Тёплый мягкий ржаной тост с яблоком, грушей и тонкой струйкой мёда.",
+          "reaction": "Лисёнок слизнул мёд с носа и снова потянулся к тосту."
+        },
+        {
+          "id": "oat_skillet_walnut",
+          "method_id": "skillet",
+          "addition_id": "walnut",
+          "title": "Сливовый тост",
+          "presentation": "На овсяном тосте подрумянились яблоко и слива. Сверху рассыпаны грецкие орехи.",
+          "reaction": "Лисёнок собрал сливовый сок овсяным краем тоста.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Лисёнок услышал хруст ореха и развернул тост самым румяным боком к себе."
+        },
+        {
+          "id": "oat_oven_crumbs",
+          "method_id": "oven",
+          "addition_id": "oat_crumbs",
+          "title": "Слива под крошкой",
+          "presentation": "На овсяном тосте запекли сливу и яблоко. По краям под овсяной крошкой выступил сливовый сок.",
+          "reaction": "Лисёнок дунул на сливу и лизнул тёплый сок у края.",
+          "traits": ["crunchy"],
+          "wish_reaction": "Лисёнок отломил хрустящий край, а потом добрался до тёплой сливовой серединки."
+        },
+        {
+          "id": "oat_warm_honey",
+          "method_id": "warm",
+          "addition_id": "honey",
+          "title": "Сливовый тост с мёдом",
+          "presentation": "На мягком овсяном тосте лежат прогретые яблоко и слива с каплями мёда.",
+          "reaction": "Лисёнок облизнулся от сливовой кислинки и доел тост маленькими кусочками."
+        }
+      ]
+    },
+    {
+      "id": "apple_pastry_v3",
+      "bases": [
+        {"id": "pastry_dough", "title": "Слоёное тесто"},
+        {"id": "shortcrust", "title": "Песочное тесто"}
+      ],
+      "ingredients": [
+        {"id": "apple", "title": "Яблоко"},
+        {"id": "pear", "title": "Груша"},
+        {"id": "lingonberry", "title": "Брусника"}
+      ],
+      "methods": [
+        {"id": "oven", "title": "Запечь"},
+        {"id": "skillet", "title": "На сковороде"}
+      ],
+      "additions": [
+        {"id": "cinnamon", "title": "Корица"},
+        {"id": "powdered_sugar", "title": "Сахарная пудра"},
+        {"id": "oat_crumbs", "title": "Овсяная крошка"}
+      ],
+      "plates": [
+        {"base_id": "pastry_dough", "ingredient_ids": ["apple", "pear"], "finish_ids": ["apple_pear_cinnamon_pie", "apple_pear_crisp_pocket"]},
+        {"base_id": "pastry_dough", "ingredient_ids": ["apple", "lingonberry"], "finish_ids": ["apple_berry_pie", "apple_berry_pocket"]},
+        {"base_id": "shortcrust", "ingredient_ids": ["apple", "lingonberry"], "finish_ids": ["berry_shortcrust_tart", "apple_berry_shortbread"]}
+      ],
+      "finishes": [
+        {
+          "id": "apple_pear_cinnamon_pie",
+          "method_id": "oven",
+          "addition_id": "cinnamon",
+          "title": "Пирожок с корицей",
+          "presentation": "Слоёный пирожок разрезали пополам. На срезе видны дольки яблока и груши с корицей.",
+          "reaction": "Лисёнок принюхался к корице и подвинул одну половинку вам."
+        },
+        {
+          "id": "apple_pear_crisp_pocket",
+          "method_id": "skillet",
+          "addition_id": "powdered_sugar",
+          "title": "Яблочный кармашек",
+          "presentation": "Хрустящий кармашек с яблоком и грушей присыпали сахарной пудрой. На краях остались зубчики от вилки.",
+          "reaction": "Кармашек хрустнул, и на носу лисёнка осталось белое пятнышко."
+        },
+        {
+          "id": "apple_berry_pie",
+          "method_id": "oven",
+          "addition_id": "cinnamon",
+          "title": "Брусничный пирожок",
+          "presentation": "На слоёной корочке щепотка корицы, внутри яблоко и брусника. Из надреза выступила капля ягодного сока.",
+          "reaction": "Лисёнок слизнул красную каплю и с удивлением приподнял уши."
+        },
+        {
+          "id": "apple_berry_pocket",
+          "method_id": "skillet",
+          "addition_id": "powdered_sugar",
+          "title": "Брусничный кармашек",
+          "presentation": "Кармашек с яблоком и брусникой подрумянился на сковороде. Пудрой припорошили один уголок.",
+          "reaction": "Лисёнок откусил сладкий уголок и тут же вернулся за кислой начинкой."
+        },
+        {
+          "id": "berry_shortcrust_tart",
+          "method_id": "oven",
+          "addition_id": "oat_crumbs",
+          "title": "Ягодная корзинка",
+          "presentation": "Круглая песочная корзинка с яблочными дольками, брусникой и россыпью овсяной крошки.",
+          "reaction": "Лисёнок выкатил одну бруснику лапой, поймал её у края и съел."
+        },
+        {
+          "id": "apple_berry_shortbread",
+          "method_id": "oven",
+          "addition_id": "cinnamon",
+          "title": "Яблочное печенье",
+          "presentation": "Песочные кружочки с корицей подали с яблочными дольками и брусникой в серединке.",
+          "reaction": "Лисёнок выбрал кружочек с самой большой ягодой и унёс его за край тарелки."
+        }
+      ]
+    },
+    {
+      "id": "garden_plate_v3",
+      "bases": [
+        {"id": "potato", "title": "Картофель"},
+        {"id": "rice", "title": "Рис"}
+      ],
+      "ingredients": [
+        {"id": "pumpkin", "title": "Тыква"},
+        {"id": "carrot", "title": "Морковь"},
+        {"id": "zucchini", "title": "Кабачок"},
+        {"id": "peas", "title": "Горошек"}
+      ],
+      "methods": [
+        {"id": "oven", "title": "Запечь"},
+        {"id": "skillet", "title": "На сковороде"}
+      ],
+      "additions": [
+        {"id": "cheese", "title": "Сыр"},
+        {"id": "dill", "title": "Укроп"},
+        {"id": "sesame", "title": "Кунжут"}
+      ],
+      "plates": [
+        {"base_id": "potato", "ingredient_ids": ["pumpkin", "carrot"], "finish_ids": ["pumpkin_potato_roast", "pumpkin_potato_hash"]},
+        {"base_id": "rice", "ingredient_ids": ["zucchini", "peas"], "finish_ids": ["rice_veg_bake", "rice_sesame_pan"]}
+      ],
+      "finishes": [
+        {
+          "id": "pumpkin_potato_roast",
+          "method_id": "oven",
+          "addition_id": "cheese",
+          "title": "Овощи под сыром",
+          "presentation": "Картофель, тыкву и морковь запекли под сырной корочкой в глиняной форме.",
+          "reaction": "Лисёнок потянул за сырную ниточку. Она дотянулась до самого носа."
+        },
+        {
+          "id": "pumpkin_potato_hash",
+          "method_id": "skillet",
+          "addition_id": "dill",
+          "title": "Драники с тыквой",
+          "presentation": "Тонкие картофельные драники с тыквой и морковью сложили стопкой и посыпали укропом.",
+          "reaction": "Лисёнок осторожно вытащил нижний драник. Остальные съехали прямо к нему."
+        },
+        {
+          "id": "rice_veg_bake",
+          "method_id": "oven",
+          "addition_id": "cheese",
+          "title": "Рис под сыром",
+          "presentation": "В круглой формочке запекли рис с горошком и кабачком. Из-под сыра выглядывает зелёный горошек.",
+          "reaction": "Лисёнок постучал по корочке и отыскал под ней сразу три горошины."
+        },
+        {
+          "id": "rice_sesame_pan",
+          "method_id": "skillet",
+          "addition_id": "sesame",
+          "title": "Рис с кунжутом",
+          "presentation": "Поджаренный рис с кубиками кабачка и горошком подали в синей миске с кунжутом.",
+          "reaction": "Одна горошина покатилась к краю. Лисёнок подхватил её и принялся за рис."
+        }
+      ]
+    }
+  ]
+}

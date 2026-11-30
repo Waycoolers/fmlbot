@@ -39,3 +39,9 @@ func (h *Handler) NotifyPlansCron(ctx context.Context, sender domain.PlanNoticeS
 		slog.Error("Error processing plan notifications", "error", err)
 	}
 }
+
+func (h *Handler) NotifyPetStoryPushes(ctx context.Context, sender domain.PetStoryPushSender) {
+	if err := h.uc.DeliverPetStoryPushes(ctx, time.Now(), sender); err != nil {
+		slog.Error("Error processing pet story pushes", "error", err)
+	}
+}

@@ -1,10 +1,15 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'models.dart';
+import 'pet_models.dart';
 
 abstract interface class FmlService {
   Future<Profile> me();
   Future<Profile?> partner();
+  Future<Profile> chooseAvatar(AvatarPreset? preset);
+  Future<Profile> uploadAvatar(Uint8List bytes, String contentType);
+  Future<Uint8List?> avatarImage(String url);
   Future<List<PartnerRequest>> partnerRequests();
   Future<void> invite(String username);
   Future<void> answerInvite(int id, {required bool accept});
@@ -38,13 +43,46 @@ abstract interface class FmlService {
     PlanAction action, {
     DateTime? startsAt,
   });
+
+  Future<PetState> petState();
+  Future<PetState> createPet(PetPair pair);
+  Future<PetState> warmPet(PetPair pair, int id);
+  Future<PetState> seePetHatch(PetPair pair, int id);
+  Future<PetState> careForPet(
+    PetPair pair,
+    int id,
+    PetCareAction action,
+    String day,
+  );
+  Future<PetState> buyPetItem(PetPair pair, int id, PetItemKind item);
+  Future<PetState> renamePet(PetPair pair, int id, String name);
+  Future<PetState> strokePet(PetPair pair, int id, String day);
+  Future<PetState> restPet(PetPair pair, int id);
+  Future<PetState> playPetMission(
+    PetPair pair,
+    int id,
+    PetMission mission,
+    Json answer,
+  );
+  Future<PetState> startPetRound(PetPair pair, int id, PetOffer offer);
+  Future<PetRound> petRound(int id, int roundId);
+  Future<PetState> playPetRound(
+    PetPair pair,
+    int id,
+    PetRound round,
+    List<PetAnswer> answers,
+  );
+  Future<PetState> retryPetStory(PetPair pair, int id, int roundId);
+  Future<PetAlbum> petAlbum(int id, {int? before});
+  Future<PetState> setPetShelf(PetPair pair, int id, int entryId, bool onShelf);
 }
 
 final class AppError implements Exception {
-  const AppError(this.message, {this.status});
+  const AppError(this.message, {this.status, this.code});
 
   final String message;
   final int? status;
+  final String? code;
 
   @override
   String toString() => message;

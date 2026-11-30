@@ -1,0 +1,806 @@
+{
+  "fallback_image_key": "dinner_plate",
+  "results": [
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "skillet_walnut",
+      "title": "Тост с орехами",
+      "plates": [
+        {
+          "base": {
+            "id": "rye_toast",
+            "title": "Ржаной тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "Подрумянить"
+      },
+      "addition": {
+        "id": "walnut",
+        "title": "Грецкие орехи"
+      },
+      "art_brief": "Румяный ржаной тост с дольками яблока и груши. Сверху кусочки грецкого ореха.",
+      "image_key": "dinner_skillet",
+      "current_image_key": "dinner_skillet"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oven_crumbs",
+      "title": "Тост под крошкой",
+      "plates": [
+        {
+          "base": {
+            "id": "rye_toast",
+            "title": "Ржаной тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "oat_crumbs",
+        "title": "Овсяная крошка"
+      },
+      "art_brief": "Ржаной тост с яблоком и грушей под золотистой овсяной корочкой. По краю видны обе дольки.",
+      "image_key": "dinner_oven",
+      "current_image_key": "dinner_oven"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "warm_honey",
+      "title": "Тост с мёдом",
+      "plates": [
+        {
+          "base": {
+            "id": "rye_toast",
+            "title": "Ржаной тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "warm",
+        "title": "Прогреть"
+      },
+      "addition": {
+        "id": "honey",
+        "title": "Мёд"
+      },
+      "art_brief": "Мягкий ржаной тост с дольками яблока и груши. По фруктам тянется тонкая янтарная струйка мёда.",
+      "image_key": "dinner_warm_honey",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_skillet_walnut",
+      "title": "Сливовый тост",
+      "plates": [
+        {
+          "base": {
+            "id": "oat_toast",
+            "title": "Овсяный тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "plum",
+              "title": "Слива"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "Подрумянить"
+      },
+      "addition": {
+        "id": "walnut",
+        "title": "Грецкие орехи"
+      },
+      "art_brief": "Светлый овсяный тост с подрумянившимися яблочными дольками и тёмной сливой. Сверху кусочки грецкого ореха.",
+      "image_key": "dinner_oat_skillet_walnut",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_oven_crumbs",
+      "title": "Слива под крошкой",
+      "plates": [
+        {
+          "base": {
+            "id": "oat_toast",
+            "title": "Овсяный тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "plum",
+              "title": "Слива"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "oat_crumbs",
+        "title": "Овсяная крошка"
+      },
+      "art_brief": "Овсяный тост с яблоком и сливой под румяной овсяной крошкой. По краю выступил сиреневый сливовый сок.",
+      "image_key": "dinner_oat_oven_crumbs",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "orchard_toast_v3",
+      "result_id": "oat_warm_honey",
+      "title": "Сливовый тост с мёдом",
+      "plates": [
+        {
+          "base": {
+            "id": "oat_toast",
+            "title": "Овсяный тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "plum",
+              "title": "Слива"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "warm",
+        "title": "Прогреть"
+      },
+      "addition": {
+        "id": "honey",
+        "title": "Мёд"
+      },
+      "art_brief": "Мягкий овсяный тост с яблочными дольками и тёмной сливой. На фруктах блестят капли мёда.",
+      "image_key": "dinner_oat_warm_honey",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_pear_cinnamon_pie",
+      "title": "Пирожок с корицей",
+      "plates": [
+        {
+          "base": {
+            "id": "pastry_dough",
+            "title": "Слоёное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "cinnamon",
+        "title": "Корица"
+      },
+      "art_brief": "Две половинки печёного слоёного пирожка. На срезе видны дольки яблока и груши, припорошенные корицей.",
+      "image_key": "dinner_apple_pear_cinnamon_pie",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_pear_crisp_pocket",
+      "title": "Яблочный кармашек",
+      "plates": [
+        {
+          "base": {
+            "id": "pastry_dough",
+            "title": "Слоёное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "На сковороде"
+      },
+      "addition": {
+        "id": "powdered_sugar",
+        "title": "Сахарная пудра"
+      },
+      "art_brief": "Золотистый слоёный кармашек с зубчиками от вилки и сахарной пудрой. В надломе видны яблоко и груша.",
+      "image_key": "dinner_apple_pear_crisp_pocket",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_pie",
+      "title": "Брусничный пирожок",
+      "plates": [
+        {
+          "base": {
+            "id": "pastry_dough",
+            "title": "Слоёное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "lingonberry",
+              "title": "Брусника"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "cinnamon",
+        "title": "Корица"
+      },
+      "art_brief": "Печёный слоёный пирожок с корицей. В надрезе видны яблочная долька и ягоды брусники, у края выступила красная капля сока.",
+      "image_key": "dinner_apple_berry_pie",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_pocket",
+      "title": "Брусничный кармашек",
+      "plates": [
+        {
+          "base": {
+            "id": "pastry_dough",
+            "title": "Слоёное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "lingonberry",
+              "title": "Брусника"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "На сковороде"
+      },
+      "addition": {
+        "id": "powdered_sugar",
+        "title": "Сахарная пудра"
+      },
+      "art_brief": "Подрумяненный слоёный кармашек с сахарной пудрой на уголке. Из приоткрытого края видны яблоко и красная брусника.",
+      "image_key": "dinner_apple_berry_pocket",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "berry_shortcrust_tart",
+      "title": "Ягодная корзинка",
+      "plates": [
+        {
+          "base": {
+            "id": "shortcrust",
+            "title": "Песочное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "lingonberry",
+              "title": "Брусника"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "oat_crumbs",
+        "title": "Овсяная крошка"
+      },
+      "art_brief": "Круглая песочная корзинка с яблочными дольками и брусникой. Поверх ягод рассыпана овсяная крошка.",
+      "image_key": "dinner_berry_shortcrust_tart",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "apple_pastry_v3",
+      "result_id": "apple_berry_shortbread",
+      "title": "Яблочное печенье",
+      "plates": [
+        {
+          "base": {
+            "id": "shortcrust",
+            "title": "Песочное тесто"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "lingonberry",
+              "title": "Брусника"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "cinnamon",
+        "title": "Корица"
+      },
+      "art_brief": "Несколько кружочков песочного печенья с корицей. На каждом тонкая долька яблока и брусника в серединке.",
+      "image_key": "dinner_apple_berry_shortbread",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "pumpkin_potato_roast",
+      "title": "Овощи под сыром",
+      "plates": [
+        {
+          "base": {
+            "id": "potato",
+            "title": "Картофель"
+          },
+          "visible_ingredients": [
+            {
+              "id": "pumpkin",
+              "title": "Тыква"
+            },
+            {
+              "id": "carrot",
+              "title": "Морковь"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "cheese",
+        "title": "Сыр"
+      },
+      "art_brief": "На тарелке глиняная форма с картофельными ломтиками, кубиками тыквы и кружками моркови. Сверху румяная сырная корочка.",
+      "image_key": "dinner_pumpkin_potato_roast",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "pumpkin_potato_hash",
+      "title": "Драники с тыквой",
+      "plates": [
+        {
+          "base": {
+            "id": "potato",
+            "title": "Картофель"
+          },
+          "visible_ingredients": [
+            {
+              "id": "pumpkin",
+              "title": "Тыква"
+            },
+            {
+              "id": "carrot",
+              "title": "Морковь"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "На сковороде"
+      },
+      "addition": {
+        "id": "dill",
+        "title": "Укроп"
+      },
+      "art_brief": "Стопка тонких картофельных драников с кусочками тыквы и стружкой моркови. На верхнем лежат веточки укропа.",
+      "image_key": "dinner_pumpkin_potato_hash",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "rice_veg_bake",
+      "title": "Рис под сыром",
+      "plates": [
+        {
+          "base": {
+            "id": "rice",
+            "title": "Рис"
+          },
+          "visible_ingredients": [
+            {
+              "id": "zucchini",
+              "title": "Кабачок"
+            },
+            {
+              "id": "peas",
+              "title": "Горошек"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь"
+      },
+      "addition": {
+        "id": "cheese",
+        "title": "Сыр"
+      },
+      "art_brief": "В круглой формочке рис под сырной корочкой. На открытом краю видны зёрна риса, кабачок и зелёный горошек.",
+      "image_key": "dinner_rice_veg_bake",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 3,
+      "variant_id": "garden_plate_v3",
+      "result_id": "rice_sesame_pan",
+      "title": "Рис с кунжутом",
+      "plates": [
+        {
+          "base": {
+            "id": "rice",
+            "title": "Рис"
+          },
+          "visible_ingredients": [
+            {
+              "id": "zucchini",
+              "title": "Кабачок"
+            },
+            {
+              "id": "peas",
+              "title": "Горошек"
+            }
+          ]
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "На сковороде"
+      },
+      "addition": {
+        "id": "sesame",
+        "title": "Кунжут"
+      },
+      "art_brief": "Синяя миска с поджаренным рисом, кубиками кабачка и зелёным горошком. Сверху рассыпан кунжут.",
+      "image_key": "dinner_rice_sesame_pan",
+      "current_image_key": "dinner_plate"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "skillet_walnut",
+      "title": "Фруктовый тост с орехами",
+      "plates": [
+        {
+          "base": {
+            "id": "rye_toast",
+            "title": "Ржаной тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        },
+        {
+          "base": {
+            "id": "oat_toast",
+            "title": "Овсяный тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "plum",
+              "title": "Слива"
+            }
+          ],
+          "image_key_override": "dinner_oat_skillet_walnut"
+        }
+      ],
+      "method": {
+        "id": "skillet",
+        "title": "Подрумянить на сковороде"
+      },
+      "addition": {
+        "id": "walnut",
+        "title": "Грецкие орехи"
+      },
+      "art_brief": "Румяный тост с дольками яблока и грецкими орехами. На ржаном тосте груша, на овсяном — слива.",
+      "image_key": "dinner_skillet",
+      "current_image_key": "dinner_skillet"
+    },
+    {
+      "catalog_version": 2,
+      "variant_id": "orchard_toast_v2",
+      "result_id": "oven_crumbs",
+      "title": "Печёный тост под крошкой",
+      "plates": [
+        {
+          "base": {
+            "id": "rye_toast",
+            "title": "Ржаной тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ]
+        },
+        {
+          "base": {
+            "id": "oat_toast",
+            "title": "Овсяный тост"
+          },
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "plum",
+              "title": "Слива"
+            }
+          ],
+          "image_key_override": "dinner_oat_oven_crumbs"
+        }
+      ],
+      "method": {
+        "id": "oven",
+        "title": "Запечь в духовке"
+      },
+      "addition": {
+        "id": "oat_crumbs",
+        "title": "Овсяная крошка"
+      },
+      "art_brief": "Печёный тост с яблоком под золотистой овсяной крошкой. На ржаном тосте груша, на овсяном — слива.",
+      "image_key": "dinner_oven",
+      "current_image_key": "dinner_oven"
+    }
+  ],
+  "legacy_v1": [
+    {
+      "variant_id": "garden_v1",
+      "recipes": [
+        {
+          "recipe_id": "garden_salad",
+          "title": "Овощной салат",
+          "visible_ingredients": [
+            {
+              "id": "cucumber",
+              "title": "Огурец"
+            },
+            {
+              "id": "tomato",
+              "title": "Помидор"
+            }
+          ],
+          "addition": {
+            "id": "dill",
+            "title": "Укроп"
+          },
+          "art_brief": "Миска с кружками огурца и дольками помидора. Сверху свежий укроп.",
+          "image_key": "dinner_plate"
+        },
+        {
+          "recipe_id": "fruit_salad",
+          "title": "Фруктовый салат",
+          "visible_ingredients": [
+            {
+              "id": "apple",
+              "title": "Яблоко"
+            },
+            {
+              "id": "pear",
+              "title": "Груша"
+            }
+          ],
+          "addition": {
+            "id": "mint",
+            "title": "Мята"
+          },
+          "art_brief": "Миска с дольками яблока и груши и несколькими листочками мяты.",
+          "image_key": "dinner_plate"
+        }
+      ]
+    },
+    {
+      "variant_id": "breakfast_v1",
+      "recipes": [
+        {
+          "recipe_id": "berry_porridge",
+          "title": "Каша с ягодами",
+          "visible_ingredients": [
+            {
+              "id": "oats",
+              "title": "Овсяные хлопья"
+            },
+            {
+              "id": "strawberry",
+              "title": "Клубника"
+            }
+          ],
+          "addition": {
+            "id": "honey",
+            "title": "Мёд"
+          },
+          "art_brief": "В миске овсяная каша, кусочки клубники и тонкая струйка мёда.",
+          "image_key": "dinner_plate"
+        },
+        {
+          "recipe_id": "banana_toast",
+          "title": "Банановый тост",
+          "visible_ingredients": [
+            {
+              "id": "bread",
+              "title": "Хлеб"
+            },
+            {
+              "id": "banana",
+              "title": "Банан"
+            }
+          ],
+          "addition": {
+            "id": "cinnamon",
+            "title": "Корица"
+          },
+          "art_brief": "На тарелке ломтик хлеба с кружками банана и щепоткой корицы.",
+          "image_key": "dinner_plate"
+        }
+      ]
+    },
+    {
+      "variant_id": "warm_bowls_v1",
+      "recipes": [
+        {
+          "recipe_id": "rice_bowl",
+          "title": "Рис с горошком",
+          "visible_ingredients": [
+            {
+              "id": "rice",
+              "title": "Рис"
+            },
+            {
+              "id": "peas",
+              "title": "Зелёный горошек"
+            }
+          ],
+          "addition": {
+            "id": "sesame",
+            "title": "Кунжут"
+          },
+          "art_brief": "В миске белый рис с зелёным горошком и кунжутом.",
+          "image_key": "dinner_plate"
+        },
+        {
+          "recipe_id": "pumpkin_soup",
+          "title": "Тыквенный суп",
+          "visible_ingredients": [
+            {
+              "id": "pumpkin",
+              "title": "Тыква"
+            },
+            {
+              "id": "potato",
+              "title": "Картофель"
+            }
+          ],
+          "addition": {
+            "id": "croutons",
+            "title": "Сухарики"
+          },
+          "art_brief": "В миске суп из тыквы и картофеля с хрустящими сухариками сверху.",
+          "image_key": "dinner_plate"
+        }
+      ]
+    }
+  ]
+}

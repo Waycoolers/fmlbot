@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,6 +91,58 @@ void main() {
     expect(await api.restore(), isFalse);
     expect(expired, isTrue);
     expect(await storage.read(key: backend.sessionKey), isNull);
+  });
+
+  test('avatar updates use JWT and upload and retrieve image bytes', () async {
+    final photo = Uint8List.fromList([0xff, 0xd8, 0xff, 0xd9]);
+    final url = '/users/1/avatar/${'ab' * 32}';
+    var choice = <String, Object?>{'kind': 'initials'};
+    final api = FmlApi(
+      backend,
+      onSessionExpired: () => fail('Unexpected expiry'),
+      client: MockClient((request) async {
+        if (request.url.path == '/login/auth/token') {
+          return jsonResponse(oldTokens);
+        }
+        expect(request.headers['authorization'], 'Bearer old-access');
+        switch ((request.method, request.url.path)) {
+          case ('PATCH', '/api/users/me/avatar'):
+            choice = (jsonDecode(request.body) as Json).cast<String, Object?>();
+          case ('PUT', '/api/users/me/avatar'):
+            expect(request.headers['content-type'], 'image/jpeg');
+            expect(request.bodyBytes, photo);
+            choice = {'kind': 'upload', 'url': url};
+          case ('GET', '/api/users/me'):
+            break;
+          case ('GET', final path) when path == '/api$url':
+            expect(choice['url'], url);
+            expect(request.headers['accept'], 'image/jpeg');
+            return http.Response.bytes(
+              photo,
+              200,
+              headers: {'content-type': 'image/jpeg'},
+            );
+          default:
+            fail('Unexpected avatar request ${request.method} ${request.url}');
+        }
+        return jsonResponse({...account, 'avatar': choice});
+      }),
+    );
+    addTearDown(api.close);
+    await api.authenticate('Саша', 'ValidTest1', register: false);
+    expect(
+      (await api.chooseAvatar(AvatarPreset.fox)).avatar.preset,
+      AvatarPreset.fox,
+    );
+    expect((await api.uploadAvatar(photo, 'image/jpeg')).avatar.url, url);
+    expect(await api.avatarImage((await api.me()).avatar.url!), photo);
+    expect(
+      await api.avatarImage('https://another.example.test/avatar.jpg'),
+      isNull,
+    );
+    final reset = (await api.chooseAvatar(null)).avatar;
+    expect(reset.preset, isNull);
+    expect(reset.url, isNull);
   });
 
   for (final status in [200, 401]) {

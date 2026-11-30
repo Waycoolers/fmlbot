@@ -63,11 +63,26 @@ func (s *Scheduler) Run(ctx context.Context) {
 		return
 	}
 
+	storyJob := cron.SkipIfStillRunning(cron.DefaultLogger)(cron.FuncJob(func() {
+		s.h.GeneratePetStories(ctx)
+	}))
+	if _, err = s.c.AddJob("*/15 * * * * *", storyJob); err != nil {
+		slog.Error("Error adding cron task for pet stories", "error", err)
+		return
+	}
+	if pushSender, ok := s.fcmSender.(domain.PetStoryPushSender); ok {
+		if _, err = s.c.AddFunc("*/15 * * * * *", func() { s.h.NotifyPetStoryPushes(ctx, pushSender) }); err != nil {
+			slog.Error("Error adding cron task for pet story pushes", "error", err)
+			return
+		}
+	}
+
 	s.h.RunMissedMidnightTasks(ctx, s.loc)
 
 	s.c.Start()
 	go dateJob.Run()
 	go planJob.Run()
+	go storyJob.Run()
 }
 
 func (s *Scheduler) Stop() {

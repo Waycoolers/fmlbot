@@ -160,36 +160,7 @@ func (uc *UseCase) GetPartnerRequests(ctx context.Context, userID int64) ([]doma
 }
 
 func (uc *UseCase) GetMe(ctx context.Context, userID int64) (*domain.UserResponse, error) {
-	exists, err := uc.users.IsUserExists(ctx, userID)
-	if err != nil {
-		return nil, err
-	}
-	if !exists {
-		return nil, errs.ErrUserNotFound
-	}
-
-	partnerID, version, err := uc.users.GetPair(ctx, userID)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, errs.ErrUserNotFound
-		}
-		return nil, err
-	}
-
-	username, err := uc.users.GetUsername(ctx, userID)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, errs.ErrUserNotFound
-		}
-		return nil, err
-	}
-
-	return &domain.UserResponse{
-		ID:          userID,
-		PartnerID:   partnerID,
-		PairVersion: version,
-		Username:    username,
-	}, nil
+	return uc.users.GetUserProfile(ctx, userID)
 }
 
 func (uc *UseCase) ChangePassword(ctx context.Context, userID int64, oldPassword string, password string) error {
@@ -254,30 +225,7 @@ func (uc *UseCase) GetPartner(ctx context.Context, userID int64) (*domain.UserRe
 		return nil, errs.ErrUserNotFound
 	}
 
-	partnerID, err := uc.users.GetPartnerID(ctx, userID)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, errs.ErrPartnerNotFound
-		}
-		return nil, err
-	}
-	if partnerID == 0 {
-		return nil, errs.ErrPartnerNotFound
-	}
-
-	username, err := uc.users.GetUsername(ctx, partnerID)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, errs.ErrUserNotFound
-		}
-		return nil, err
-	}
-
-	return &domain.UserResponse{
-		ID:        partnerID,
-		PartnerID: userID,
-		Username:  username,
-	}, nil
+	return uc.users.GetPartnerProfile(ctx, userID)
 }
 
 func (uc *UseCase) RemovePartners(ctx context.Context, userID int64, expectedVersion *int64) error {
@@ -335,4 +283,8 @@ func (uc *UseCase) ProcessFCMToken(ctx context.Context, userID int64, token stri
 		return err
 	}
 	return nil
+}
+
+func (uc *UseCase) RevokeFCMToken(ctx context.Context, userID int64, token string) error {
+	return uc.fcm.DeleteFCMToken(ctx, userID, token)
 }

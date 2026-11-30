@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import 'fml_service.dart';
@@ -212,29 +214,16 @@ class TileIcon extends StatelessWidget {
 }
 
 class PairAvatars extends StatelessWidget {
-  const PairAvatars(this.first, this.second, {super.key});
+  const PairAvatars(
+    this.first,
+    this.second, {
+    super.key,
+    required this.service,
+  });
 
-  final String first;
-  final String second;
-
-  Widget _avatar(String name, Color background, Color foreground) => Container(
-    width: 38,
-    height: 38,
-    alignment: Alignment.center,
-    padding: const EdgeInsets.all(6),
-    decoration: BoxDecoration(
-      color: background,
-      shape: BoxShape.circle,
-      border: Border.all(color: Palette.white, width: 2),
-    ),
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(
-        name.trim().characters.firstOrNull?.toUpperCase() ?? '?',
-        style: titleStyle(18, color: foreground),
-      ),
-    ),
-  );
+  final Profile first;
+  final Profile second;
+  final FmlService service;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -244,15 +233,117 @@ class PairAvatars extends StatelessWidget {
       child: Stack(
         alignment: Alignment.centerLeft,
         children: [
-          _avatar(first, Palette.plum, Palette.white),
+          AccountAvatar(first, service: service),
           Positioned(
             right: 0,
-            child: _avatar(second, Palette.rose, Palette.berry),
+            child: AccountAvatar(second, service: service, light: true),
           ),
         ],
       ),
     ),
   );
+}
+
+class AccountAvatar extends StatefulWidget {
+  const AccountAvatar(
+    this.profile, {
+    super.key,
+    required this.service,
+    this.size = 38,
+    this.light = false,
+  });
+
+  final Profile profile;
+  final FmlService service;
+  final double size;
+  final bool light;
+
+  @override
+  State<AccountAvatar> createState() => _AccountAvatarState();
+}
+
+class _AccountAvatarState extends State<AccountAvatar> {
+  late var _photo = _load();
+
+  Future<Uint8List?>? _load() {
+    final url = widget.profile.avatar.url;
+    return url == null ? null : widget.service.avatarImage(url);
+  }
+
+  @override
+  void didUpdateWidget(covariant AccountAvatar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.profile.avatar.url != widget.profile.avatar.url ||
+        oldWidget.service != widget.service) {
+      _photo = _load();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = widget.profile;
+    final initials = profile.username
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .take(2)
+        .map((word) => word.characters.first.toUpperCase())
+        .join();
+    final fallback = Padding(
+      padding: const EdgeInsets.all(5),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          initials.isEmpty ? '?' : initials,
+          style: titleStyle(
+            widget.size * 0.55,
+            color: widget.light ? Palette.berry : Palette.white,
+          ),
+        ),
+      ),
+    );
+    return Container(
+      width: widget.size,
+      height: widget.size,
+      alignment: Alignment.center,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: widget.light ? Palette.rose : Palette.plum,
+        shape: BoxShape.circle,
+        border: Border.all(color: Palette.white, width: 2),
+      ),
+      child: ClipOval(
+        child: switch (profile.avatar.preset) {
+          final AvatarPreset preset => Image.asset(
+            preset.asset,
+            width: widget.size,
+            height: widget.size,
+            fit: BoxFit.cover,
+            cacheWidth: (widget.size * MediaQuery.devicePixelRatioOf(context))
+                .ceil(),
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stackTrace) => fallback,
+          ),
+          null when _photo != null => FutureBuilder<Uint8List?>(
+            key: ValueKey(profile.avatar.url),
+            future: _photo,
+            builder: (context, snapshot) => switch (snapshot.data) {
+              final Uint8List bytes => Image.memory(
+                bytes,
+                width: widget.size,
+                height: widget.size,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                errorBuilder: (context, error, stackTrace) => fallback,
+              ),
+              _ => fallback,
+            },
+          ),
+          _ => fallback,
+        },
+      ),
+    );
+  }
 }
 
 class CalendarTile extends StatelessWidget {

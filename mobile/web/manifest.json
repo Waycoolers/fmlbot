@@ -1,11 +1,11 @@
 {
-    "name": "Вместе · FMLBot",
-    "short_name": "Вместе",
+    "name": "FML",
+    "short_name": "FML",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FCF6EF",
     "theme_color": "#FCF6EF",
-    "description": "Важные даты, тёплые слова и планы на двоих.",
+    "description": "FML — важные даты, планы на двоих и домик общего питомца.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

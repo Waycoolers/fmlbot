@@ -159,8 +159,7 @@ services:
     ports:
       - "127.0.0.1:${AI_PORT}:${AI_PORT}"
     environment:
-      - YANDEX_API_KEY=${YANDEX_API_KEY}
-      - YANDEX_FOLDER_ID=${YANDEX_FOLDER_ID}
+      - AI_API_KEY=${AI_API_KEY}
       - AI_PORT=${AI_PORT}
       - INTERNAL_API_SECRET=${INTERNAL_API_SECRET}
     logging:

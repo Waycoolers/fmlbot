@@ -137,4 +137,7 @@ func TestPostgresPairDeliveryAndTelegramLink(t *testing.T) {
 	if _, err := dates.AddImportantDate(ctx, 1, partner, pair, "stale date", now, 0); !errors.Is(err, errs.ErrPairChanged) {
 		t.Fatalf("stale shared date error = %v", err)
 	}
+	t.Run("plan with unlinked partner", func(t *testing.T) {
+		testPlanWithUnlinkedPartner(t, db, nextPair)
+	})
 }

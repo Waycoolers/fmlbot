@@ -52,3 +52,8 @@ func (s *fcmRepo) GetFCMToken(ctx context.Context, userID int64) (string, error)
 	}
 	return token, nil
 }
+
+func (s *fcmRepo) DeleteFCMToken(ctx context.Context, userID int64, token string) error {
+	_, err := s.db.ExecContext(ctx, `DELETE FROM user_devices WHERE user_id=$1 AND fcm_token=$2`, userID, token)
+	return err
+}

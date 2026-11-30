@@ -30,10 +30,11 @@ type UserRequest struct {
 }
 
 type UserResponse struct {
-	PairVersion int64  `json:"pair_version,omitempty"`
-	ID          int64  `db:"user_id" json:"user_id"`
-	Username    string `db:"username" json:"username"`
-	PartnerID   int64  `db:"partner_id" json:"partner_id"`
+	PairVersion int64   `json:"pair_version,omitempty"`
+	ID          int64   `db:"user_id" json:"user_id"`
+	Username    string  `db:"username" json:"username"`
+	PartnerID   int64   `db:"partner_id" json:"partner_id"`
+	Avatar      *Avatar `json:"avatar,omitempty"`
 }
 
 type PartnerRequest struct {
@@ -92,6 +93,7 @@ type Repos struct {
 	Scheduler      SchedulerRepo
 	FCM            FCMRepo
 	Plans          PlansRepo
+	Pets           PetsRepo
 }
 
 type ImportantDateMessage struct {

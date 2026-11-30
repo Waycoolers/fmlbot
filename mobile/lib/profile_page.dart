@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'avatar_editor_page.dart';
 import 'fml_service.dart';
 import 'models.dart';
 import 'ui.dart';
@@ -29,6 +30,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   bool _busy = false;
+  Avatar? _updatedAvatar;
 
   Future<_Account> _load() async {
     final (me, requests) = await (
@@ -36,6 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
       widget.service.partnerRequests(),
     ).wait;
     final partner = me.isPaired ? await widget.service.partner() : null;
+    _updatedAvatar = null;
     return (me: me, partner: partner, requests: requests);
   }
 
@@ -150,6 +153,20 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  Future<void> _editAvatar(Profile me) async {
+    final updated = await Navigator.of(context).push<Profile>(
+      MaterialPageRoute(
+        builder: (_) => AvatarEditorPage(profile: me, service: widget.service),
+      ),
+    );
+    if (mounted && updated != null) {
+      setState(() => _updatedAvatar = updated.avatar);
+      if (me.avatar.hasImage && !updated.avatar.hasImage) {
+        notify(context, 'Аватарка удалена');
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) => DataPage<_Account>(
     load: _load,
@@ -164,12 +181,13 @@ class _ProfilePageState extends State<ProfilePage> {
     ),
     buildContent: (context, data, reload) {
       final partner = data.partner;
+      final me = data.me.withAvatar(_updatedAvatar ?? data.me.avatar);
       return [
         Surface(
           color: Palette.sand,
           child: Row(
             children: [
-              const AppMark(size: 52),
+              AccountAvatar(me, service: widget.service, size: 64),
               const SizedBox(width: 15),
               Expanded(
                 child: Column(
@@ -185,6 +203,14 @@ class _ProfilePageState extends State<ProfilePage> {
                     Text(
                       widget.demo ? 'Демопрофиль' : 'Аккаунт FMLBot',
                       style: mutedText,
+                    ),
+                    TextButton(
+                      onPressed: _busy ? null : () => _editAvatar(me),
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        alignment: Alignment.centerLeft,
+                      ),
+                      child: const Text('Сменить аватар'),
                     ),
                   ],
                 ),
@@ -229,7 +255,7 @@ class _ProfilePageState extends State<ProfilePage> {
               children: [
                 Row(
                   children: [
-                    PairAvatars(data.me.username, partner.username),
+                    AccountAvatar(partner, service: widget.service, size: 64),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(

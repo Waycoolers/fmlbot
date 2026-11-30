@@ -37,26 +37,6 @@ func (row planRow) decode() (plans.Plan, error) {
 	return row.Plan, err
 }
 
-func lockPlanPair(ctx context.Context, tx *sqlx.Tx, userID, partnerID, version int64) error {
-	rows, err := lockPairUsers(ctx, tx, userID, partnerID)
-	if err != nil {
-		return err
-	}
-	if len(rows) != 2 {
-		return errs.ErrPairChanged
-	}
-	for _, row := range rows {
-		peerID := userID
-		if row.UserID == userID {
-			peerID = partnerID
-		}
-		if row.PartnerID != peerID || row.Version != version {
-			return errs.ErrPairChanged
-		}
-	}
-	return nil
-}
-
 func (r *plansRepo) CreatePlan(ctx context.Context, userID int64, proposal plans.Proposal) (plans.Plan, error) {
 	tx, err := r.db.BeginTxx(ctx, nil)
 	if err != nil {
@@ -65,16 +45,8 @@ func (r *plansRepo) CreatePlan(ctx context.Context, userID int64, proposal plans
 	defer tx.Rollback()
 
 	partnerID, version := proposal.Pair.PartnerID, proposal.Pair.Version
-	if err = lockPlanPair(ctx, tx, userID, partnerID, version); err != nil {
+	if err = lockMutualPair(ctx, tx, userID, partnerID, version); err != nil {
 		return plans.Plan{}, err
-	}
-	var linked bool
-	err = tx.GetContext(ctx, &linked, `SELECT telegram_id IS NOT NULL FROM users WHERE user_id = $1`, partnerID)
-	if err != nil {
-		return plans.Plan{}, err
-	}
-	if !linked {
-		return plans.Plan{}, errs.ErrPlanPartnerTelegram
 	}
 
 	now := time.Now().UTC()
@@ -164,7 +136,7 @@ func (r *plansRepo) ChangePlan(ctx context.Context, userID, planID int64, change
 	if err != nil {
 		return plans.Plan{}, err
 	}
-	if err = lockPlanPair(ctx, tx, row.OwnerID, row.PartnerID, row.PairVersion); err != nil {
+	if err = lockMutualPair(ctx, tx, row.OwnerID, row.PartnerID, row.PairVersion); err != nil {
 		return plans.Plan{}, err
 	}
 	now := time.Now().UTC()

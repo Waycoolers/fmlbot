@@ -19,7 +19,7 @@ func writePlanError(w http.ResponseWriter, err error) {
 		status = http.StatusBadRequest
 	case errors.Is(err, errs.ErrPlanNotFound):
 		status = http.StatusNotFound
-	case errors.Is(err, errs.ErrPairChanged), errors.Is(err, errs.ErrPlanChanged), errors.Is(err, errs.ErrPlanPartnerTelegram):
+	case errors.Is(err, errs.ErrPairChanged), errors.Is(err, errs.ErrPlanChanged):
 		status = http.StatusConflict
 	case errors.Is(err, errs.ErrForbidden), errors.Is(err, errs.ErrPartnerNotFound):
 		status = http.StatusForbidden

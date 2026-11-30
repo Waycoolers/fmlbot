@@ -6,6 +6,7 @@ final class Profile {
     required this.username,
     this.partnerId = 0,
     this.pairVersion = 0,
+    this.avatar = const Avatar.initials(),
   });
 
   factory Profile.fromJson(Json json) => Profile(
@@ -13,15 +14,59 @@ final class Profile {
     username: json['username'] as String,
     partnerId: json['partner_id'] as int? ?? 0,
     pairVersion: json['pair_version'] as int? ?? 0,
+    avatar: Avatar.fromJson(json['avatar'] as Json?),
   );
 
   final int id;
   final String username;
   final int partnerId;
   final int pairVersion;
+  final Avatar avatar;
 
   bool get isPaired => partnerId > 0;
   Json get pair => {'partner_id': partnerId, 'version': pairVersion};
+
+  Profile withAvatar(Avatar avatar) => Profile(
+    id: id,
+    username: username,
+    partnerId: partnerId,
+    pairVersion: pairVersion,
+    avatar: avatar,
+  );
+}
+
+enum AvatarPreset {
+  fox('Лиса'),
+  owl('Сова'),
+  cat('Кот'),
+  bear('Медведь'),
+  rabbit('Заяц'),
+  raccoon('Енот');
+
+  const AvatarPreset(this.title);
+  final String title;
+  String get asset => 'assets/avatars/fml_v1/$name.webp';
+}
+
+final class Avatar {
+  const Avatar.initials() : preset = null, url = null;
+  const Avatar.ready(this.preset) : url = null;
+  const Avatar.upload(this.url) : preset = null;
+
+  factory Avatar.fromJson(Json? json) => switch (json?['kind']) {
+    'preset' => Avatar.ready(
+      AvatarPreset.values
+          .where((preset) => preset.name == json?['preset_id'])
+          .firstOrNull,
+    ),
+    'upload' => Avatar.upload(json?['url'] as String?),
+    _ => const Avatar.initials(),
+  };
+
+  final AvatarPreset? preset;
+  final String? url;
+
+  bool get hasImage => preset != null || url != null;
 }
 
 final class PartnerRequest {

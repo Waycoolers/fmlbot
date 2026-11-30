@@ -74,6 +74,7 @@ func New(cfg *config.DatabaseConfig) (*Storage, error) {
 			Users:          &users,
 			FCM:            &fcm,
 			Plans:          &plansRepo{db: db},
+			Pets:           &petsRepo{db: db, now: time.Now},
 		},
 	}, nil
 }
